@@ -14,11 +14,13 @@
       --accent: #003087;
       --accent-hover: #012169;
       --border: #cbd5e1;
-      --radius: 14px;
+      --radius: 12px;
       --font: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -28,20 +30,108 @@
       line-height: 1.5;
     }
 
+    /* Duke header and branding */
     header {
-      padding: 2rem 1rem 1rem;
-      text-align: center;
       background: var(--accent);
       color: #ffffff;
-      border-bottom: 6px solid #000000;
     }
 
-    header h1 { margin: 0; font-size: 2.2rem; }
-    header p { margin: .25rem 0 0; color: #ffffff; }
+    .brand-bar {
+      background: #ffffff;
+      padding: 24px max(24px, calc((100vw - 1068px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .duke-logo {
+      width: 138px;
+      height: auto;
+      display: block;
+    }
+
+    .brand-label {
+      color: #012169;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .75rem;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: auto;
+      padding: 48px 24px 56px;
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.08;
+      max-width: 760px;
+    }
+
+    header p {
+      margin: 20px 0 0;
+      max-width: 580px;
+      color: #ffffff;
+    }
+
+    .duke-panel {
+      background: #ffffff;
+      color: #012169;
+      border-radius: 4px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .duke-panel .duke-logo {
+      width: 100%;
+      margin: 0 auto 30px;
+    }
+
+    .duke-panel strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+    }
+
+    .duke-panel span {
+      display: block;
+      font-size: .75rem;
+      margin-top: 8px;
+    }
+
+    .spirit-strip {
+      background: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 13px 20px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
 
     main {
       max-width: 1100px;
-      margin: 0 auto;
+      margin: 24px auto 48px;
       padding: 1rem;
       display: grid;
       grid-template-columns: 320px 1fr;
@@ -49,21 +139,23 @@
       align-items: start;
     }
 
-    @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; }
-    }
-
     /* New post form */
     form {
       background: var(--card);
       padding: 1.25rem;
+      border-top: 5px solid var(--accent);
       border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
       position: sticky;
       top: 1rem;
     }
 
-    form h2 { margin-top: 0; font-size: 1.2rem; }
+    form h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: #012169;
+      font-family: Georgia, serif;
+    }
 
     label {
       display: block;
@@ -72,7 +164,9 @@
       margin: .75rem 0 .25rem;
     }
 
-    input, select, textarea {
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: .55rem .65rem;
       border: 1px solid var(--border);
@@ -82,7 +176,10 @@
       background: #ffffff;
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
 
     button {
       font: inherit;
@@ -91,7 +188,7 @@
       border-radius: 999px;
       padding: .55rem 1.1rem;
       background: var(--accent);
-      color: white;
+      color: #ffffff;
       font-weight: 600;
     }
 
@@ -107,9 +204,15 @@
       outline-offset: 3px;
     }
 
-    .post a:hover { color: var(--accent-hover); }
-    button:disabled { opacity: .5; cursor: wait; }
-    form button { margin-top: 1rem; width: 100%; }
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    form button {
+      margin-top: 1rem;
+      width: 100%;
+    }
 
     #status {
       font-size: .85rem;
@@ -118,7 +221,9 @@
       margin-top: .5rem;
     }
 
-    #status.error { color: #b91c1c; }
+    #status.error {
+      color: #b91c1c;
+    }
 
     /* Wall of posts */
     #wall {
@@ -129,9 +234,11 @@
 
     .post {
       background: var(--card);
+      border: 1px solid #dce3f1;
+      border-top: 4px solid #003087;
       border-radius: var(--radius);
       padding: 1rem 1.1rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
       display: flex;
       flex-direction: column;
       gap: .4rem;
@@ -149,10 +256,31 @@
       color: var(--accent);
     }
 
-    .post h3 { margin: 0; font-size: 1.1rem; }
-    .post .body { margin: 0; white-space: pre-wrap; }
-    .post img { width: 100%; border-radius: 8px; }
-    .post a { color: var(--accent); word-break: break-all; }
+    .post h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #012169;
+      font-family: Georgia, serif;
+    }
+
+    .post .body {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .post img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .post a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .post a:hover {
+      color: var(--accent-hover);
+    }
 
     .post footer {
       margin-top: auto;
@@ -171,19 +299,135 @@
       padding: .2rem .7rem;
     }
 
-    .like:hover:not(:disabled) { color: #ffffff; }
+    .like:hover:not(:disabled) {
+      color: #ffffff;
+    }
 
     .empty {
       color: var(--muted);
       text-align: center;
       grid-column: 1 / -1;
     }
+
+    /* Duke footer */
+    .site-footer {
+      background: #ffffff;
+      border-top: 4px solid #012169;
+      padding: 32px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1068px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .site-footer .duke-logo {
+      width: 110px;
+    }
+
+    .site-footer p {
+      color: #4b5563;
+      font-size: .8rem;
+      text-align: right;
+    }
+
+    .site-footer a {
+      color: #003087;
+    }
+
+    /* Mobile layout */
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 20px;
+        gap: 28px;
+      }
+
+      .duke-panel {
+        max-width: 280px;
+        width: 100%;
+        justify-self: center;
+      }
+
+      .brand-label {
+        font-size: .62rem;
+      }
+
+      .brand-bar {
+        padding: 22px 20px;
+      }
+
+      .duke-logo {
+        width: 115px;
+      }
+
+      form {
+        position: static;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .site-footer p {
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Matthew's Version of OLA's Class Showcase Wall</h1>
-    <p>Stories, songs, images and data sites made this semester.</p>
+    <div class="brand-bar">
+      <a href="https://www.duke.edu/" aria-label="Visit Duke University">
+        <img
+          class="duke-logo"
+          src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Duke_University_logo.svg"
+          alt="Duke University"
+          width="138"
+          height="60"
+        />
+      </a>
+
+      <span class="brand-label">
+        Student creativity<br />
+        Durham, North Carolina
+      </span>
+    </div>
+
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Duke students. Original ideas.</span>
+        <h1>Matthew's Version of OLA's Class Showcase Wall</h1>
+        <p>
+          Stories, songs, images and data sites made this semester.
+          A place to share what we create, discover, and imagine.
+        </p>
+      </div>
+
+      <aside class="duke-panel" aria-label="Made at Duke">
+        <img
+          class="duke-logo"
+          src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Duke_University_logo.svg"
+          alt="Duke University"
+          width="174"
+          height="76"
+        />
+        <strong>Made at Duke.</strong>
+        <span>Big ideas. Blue Devil spirit.</span>
+      </aside>
+    </div>
+
+    <div class="spirit-strip">
+      Create. Share. Inspire. &nbsp; / &nbsp; Let's go, Duke!
+    </div>
   </header>
 
   <main>
@@ -210,7 +454,12 @@
       <textarea id="body" maxlength="2000"></textarea>
 
       <label for="link">Link (optional, must start with https://)</label>
-      <input id="link" type="url" maxlength="500" placeholder="https://…" />
+      <input
+        id="link"
+        type="url"
+        maxlength="500"
+        placeholder="https://…"
+      />
 
       <button type="submit">Post to the wall</button>
       <div id="status"></div>
@@ -220,6 +469,27 @@
       <p class="empty">Loading…</p>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="https://www.duke.edu/" aria-label="Visit Duke University">
+        <img
+          class="duke-logo"
+          src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Duke_University_logo.svg"
+          alt="Duke University"
+          width="110"
+          height="48"
+          loading="lazy"
+        />
+      </a>
+
+      <p>
+        Matthew's class showcase · Made with Blue Devil spirit.<br />
+        Student-created project ·
+        <a href="https://www.duke.edu/">Explore Duke ↗</a>
+      </p>
+    </div>
+  </footer>
 
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -233,11 +503,14 @@
     const statusEl = document.getElementById("status");
 
     if (SUPABASE_URL.startsWith("PASTE")) {
-      wall.innerHTML = '<p class="empty">Not connected yet: paste the project URL and key into index.html.</p>';
+      wall.innerHTML =
+        '<p class="empty">Not connected yet: paste the project URL and key into index.html.</p>';
       throw new Error("Supabase not configured");
     }
 
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // All posts we know about, keyed by ID.
     const posts = new Map();
 
     // Only allow HTTPS links.
@@ -254,7 +527,8 @@
       return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
     }
 
-    // Build a post card using textContent for user-entered content.
+    // Build one post card.
+    // Use textContent for anything entered by a user.
     function renderPost(post) {
       const card = document.createElement("article");
       card.className = "post";
@@ -296,6 +570,7 @@
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
+
       const when = new Date(post.created_at).toLocaleString([], {
         dateStyle: "medium",
         timeStyle: "short"
@@ -306,7 +581,9 @@
       const likeBtn = document.createElement("button");
       likeBtn.className = "like";
       likeBtn.textContent = `♥ ${post.likes}`;
-      likeBtn.addEventListener("click", () => likePost(post.id, likeBtn));
+      likeBtn.addEventListener("click", () => {
+        likePost(post.id, likeBtn);
+      });
 
       footer.append(who, likeBtn);
       card.append(footer);
@@ -323,7 +600,8 @@
       wall.replaceChildren();
 
       if (sorted.length === 0) {
-        wall.innerHTML = '<p class="empty">No posts yet. Be the first!</p>';
+        wall.innerHTML =
+          '<p class="empty">No posts yet. Be the first!</p>';
         return;
       }
 
@@ -341,10 +619,12 @@
 
       if (error) {
         wall.innerHTML = "";
+
         const p = document.createElement("p");
         p.className = "empty";
         p.textContent = "Couldn't load posts: " + error.message;
         wall.append(p);
+
         return;
       }
 
@@ -414,8 +694,8 @@
       drawWall();
 
       // Keep the name and clear the other text fields.
-      ["title", "body", "link"].forEach((f) => {
-        document.getElementById(f).value = "";
+      ["title", "body", "link"].forEach((field) => {
+        document.getElementById(field).value = "";
       });
     });
 
