@@ -30,7 +30,7 @@
       line-height: 1.5;
     }
 
-    /* Duke header and branding */
+    /* Duke branding */
     header {
       background: var(--accent);
       color: #ffffff;
@@ -90,7 +90,6 @@
     header p {
       margin: 20px 0 0;
       max-width: 580px;
-      color: #ffffff;
     }
 
     .duke-panel {
@@ -129,32 +128,72 @@
       text-transform: uppercase;
     }
 
+    /* Main layout */
     main {
       max-width: 1100px;
       margin: 24px auto 48px;
       padding: 1rem;
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 320px minmax(0, 1fr);
       gap: 1.5rem;
       align-items: start;
     }
 
-    /* New post form */
-    form {
-      background: var(--card);
-      padding: 1.25rem;
-      border-top: 5px solid var(--accent);
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
-      position: sticky;
-      top: 1rem;
+    main.form-minimized {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    form h2 {
-      margin-top: 0;
-      font-size: 1.2rem;
+    /* Collapsible panels */
+    .composer {
+      position: sticky;
+      top: 1rem;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border-top: 5px solid var(--accent);
+      box-shadow: 0 2px 12px #0121690c;
+    }
+
+    main.form-minimized .composer {
+      position: static;
+    }
+
+    .panel-heading {
+      padding: 1rem 1.25rem;
+      cursor: pointer;
       color: #012169;
-      font-family: Georgia, serif;
+      font-weight: 700;
+    }
+
+    .panel-heading .hint {
+      float: right;
+      font-size: .72rem;
+      font-weight: 500;
+      margin-top: .2rem;
+    }
+
+    details[open] > .panel-heading .hint::after {
+      content: "Minimize −";
+    }
+
+    details:not([open]) > .panel-heading .hint::after {
+      content: "Expand +";
+    }
+
+    .wall-panel {
+      min-width: 0;
+    }
+
+    .wall-panel > .panel-heading {
+      background: #ffffff;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    /* Posting form */
+    form {
+      background: var(--card);
+      padding: 0 1.25rem 1.25rem;
+      border-radius: var(--radius);
     }
 
     label {
@@ -196,17 +235,19 @@
       background: var(--accent-hover);
     }
 
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
     button:disabled {
       opacity: .5;
       cursor: wait;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    .panel-heading:focus-visible,
+    .post-summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
     }
 
     form button {
@@ -225,7 +266,107 @@
       color: #b91c1c;
     }
 
-    /* Wall of posts */
+    .hero-action {
+      margin-top: 1.25rem;
+      background: #ffffff;
+      color: #003087;
+    }
+
+    .hero-action:hover:not(:disabled) {
+      background: #e8effc;
+    }
+
+    /* Filtering and sorting */
+    .toolbar {
+      background: #ffffff;
+      border: 1px solid #dce3f1;
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .filter-tab {
+      background: #eef2fa;
+      color: #012169;
+      font-size: .8rem;
+      padding: .5rem .7rem;
+      border: 1px solid transparent;
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      background: #003087;
+      color: #ffffff;
+      box-shadow: 0 3px 8px #00308726;
+    }
+
+    .filter-tab:hover:not(:disabled) {
+      color: #ffffff;
+    }
+
+    .tab-count {
+      display: inline-block;
+      margin-left: .3rem;
+      font-size: .7rem;
+      opacity: .85;
+    }
+
+    .browse-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: .75rem;
+      margin-top: .5rem;
+    }
+
+    .browse-controls label {
+      font-size: .75rem;
+    }
+
+    .results-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    #result-count {
+      color: var(--muted);
+      font-size: .8rem;
+      margin: 0;
+    }
+
+    .text-button {
+      background: #eef2fa;
+      color: #012169;
+      font-size: .75rem;
+      padding: .35rem .65rem;
+    }
+
+    .text-button:hover:not(:disabled) {
+      color: #ffffff;
+    }
+
+    .wall-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1rem;
+    }
+
+    .connection-note {
+      font-size: .8rem;
+      color: #4b5563;
+      margin: 0 0 1rem;
+    }
+
+    /* Post cards */
     #wall {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -233,6 +374,8 @@
     }
 
     .post {
+      min-width: 0;
+      overflow-wrap: anywhere;
       background: var(--card);
       border: 1px solid #dce3f1;
       border-top: 4px solid #003087;
@@ -242,6 +385,16 @@
       display: flex;
       flex-direction: column;
       gap: .4rem;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .post:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px #01216918;
+    }
+
+    .post.is-new {
+      animation: arrive .25s ease both;
     }
 
     .post .kind {
@@ -256,11 +409,18 @@
       color: var(--accent);
     }
 
-    .post h3 {
-      margin: 0;
-      font-size: 1.1rem;
+    .post-summary {
+      cursor: pointer;
       color: #012169;
       font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .post-content {
+      display: grid;
+      gap: .6rem;
+      padding-top: .6rem;
     }
 
     .post .body {
@@ -287,12 +447,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: .6rem;
       font-size: .8rem;
       color: var(--muted);
       padding-top: .5rem;
     }
 
     .like {
+      flex-shrink: 0;
       background: transparent;
       color: var(--accent);
       border: 1px solid currentColor;
@@ -307,9 +469,13 @@
       color: var(--muted);
       text-align: center;
       grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #b5c5e4;
+      padding: 2rem 1rem;
+      border-radius: var(--radius);
     }
 
-    /* Duke footer */
+    /* Footer */
     .site-footer {
       background: #ffffff;
       border-top: 4px solid #012169;
@@ -339,10 +505,21 @@
       color: #003087;
     }
 
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* Mobile layout */
     @media (max-width: 800px) {
       main {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .hero {
@@ -369,8 +546,13 @@
         width: 115px;
       }
 
-      form {
+      .composer {
         position: static;
+      }
+
+      #wall {
+        grid-template-columns:
+          repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       }
 
       .footer-inner {
@@ -381,8 +563,29 @@
         text-align: center;
       }
     }
+
+    @media (max-width: 450px) {
+      .browse-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .post {
+        transition: none;
+      }
+
+      .post.is-new {
+        animation: none;
+      }
+
+      .post:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header>
     <div class="brand-bar">
@@ -410,6 +613,9 @@
           Stories, songs, images and data sites made this semester.
           A place to share what we create, discover, and imagine.
         </p>
+        <button type="button" class="hero-action" id="open-composer">
+          Share your work ↗
+        </button>
       </div>
 
       <aside class="duke-panel" aria-label="Made at Duke">
@@ -431,43 +637,171 @@
   </header>
 
   <main>
-    <form id="post-form">
-      <h2>Add your work</h2>
+    <details class="composer" id="composer" open>
+      <summary class="panel-heading">
+        Add your work
+        <span class="hint" aria-hidden="true"></span>
+      </summary>
 
-      <label for="author">First name</label>
-      <input id="author" maxlength="30" required />
+      <form id="post-form">
+        <label for="author">First name</label>
+        <input id="author" maxlength="30" required />
 
-      <label for="kind">What is it?</label>
-      <!-- DATABASE: Keep these option values unchanged. -->
-      <select id="kind">
-        <option value="story">Story</option>
-        <option value="song">Song / video</option>
-        <option value="image">Image</option>
-        <option value="data">Data website</option>
-        <option value="other">Other</option>
-      </select>
+        <label for="kind">What is it?</label>
+        <!-- DATABASE: Keep these option values unchanged. -->
+        <select id="kind">
+          <option value="story">Story</option>
+          <option value="song">Song / video</option>
+          <option value="image">Image</option>
+          <option value="data">Data website</option>
+          <option value="other">Other</option>
+        </select>
 
-      <label for="title">Title</label>
-      <input id="title" maxlength="100" required />
+        <label for="title">Title</label>
+        <input id="title" maxlength="100" required />
 
-      <label for="body">Text (optional — an excerpt, a description…)</label>
-      <textarea id="body" maxlength="2000"></textarea>
+        <label for="body">
+          Text (optional — an excerpt, a description…)
+        </label>
+        <textarea id="body" maxlength="2000"></textarea>
 
-      <label for="link">Link (optional, must start with https://)</label>
-      <input
-        id="link"
-        type="url"
-        maxlength="500"
-        placeholder="https://…"
-      />
+        <label for="link">
+          Link (optional, must start with https://)
+        </label>
+        <input
+          id="link"
+          type="url"
+          maxlength="500"
+          placeholder="https://…"
+        />
 
-      <button type="submit">Post to the wall</button>
-      <div id="status"></div>
-    </form>
+        <button type="submit" disabled>Connecting…</button>
+        <div id="status" role="status" aria-live="polite"></div>
+      </form>
+    </details>
 
-    <section id="wall">
-      <p class="empty">Loading…</p>
-    </section>
+    <details class="wall-panel" id="wall-panel" open>
+      <summary class="panel-heading">
+        Explore the wall
+        <span class="hint" aria-hidden="true"></span>
+      </summary>
+
+      <div class="toolbar">
+        <div
+          class="filter-tabs"
+          role="group"
+          aria-label="Filter posts by type"
+        >
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="all"
+            aria-pressed="true"
+          >
+            All <span class="tab-count">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="story"
+            aria-pressed="false"
+          >
+            Stories <span class="tab-count">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="song"
+            aria-pressed="false"
+          >
+            Songs / videos <span class="tab-count">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="image"
+            aria-pressed="false"
+          >
+            Images <span class="tab-count">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="data"
+            aria-pressed="false"
+          >
+            Data websites <span class="tab-count">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="other"
+            aria-pressed="false"
+          >
+            Other <span class="tab-count">0</span>
+          </button>
+        </div>
+
+        <div class="browse-controls">
+          <div>
+            <label for="search">Search the wall</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Title, author, or description…"
+            />
+          </div>
+
+          <div>
+            <label for="sort">Sort posts</label>
+            <select id="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="likes">Most liked</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <p id="result-count" role="status" aria-live="polite">
+            Loading posts…
+          </p>
+          <button
+            type="button"
+            id="reset-filters"
+            class="text-button"
+          >
+            Reset filters
+          </button>
+        </div>
+      </div>
+
+      <div class="wall-actions">
+        <button type="button" id="expand-posts" class="text-button">
+          Expand all posts +
+        </button>
+        <button type="button" id="collapse-posts" class="text-button">
+          Minimize all posts −
+        </button>
+      </div>
+
+      <p
+        id="connection-note"
+        class="connection-note"
+        role="status"
+        hidden
+      ></p>
+
+      <section id="wall" aria-label="Class posts" aria-busy="true">
+        <p class="empty">Loading…</p>
+      </section>
+    </details>
   </main>
 
   <footer class="site-footer">
@@ -492,28 +826,103 @@
   </footer>
 
   <script type="module">
-    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    // DATABASE: Keep the connection and database names unchanged.
+    // DATABASE: Connection details and schema are unchanged.
     const SUPABASE_URL = "https://bpairtdwmmvhvzicysyg.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Tqgj-0TD68-Q5d5bZHWPzw_PNMooDjR";
 
     const wall = document.getElementById("wall");
     const form = document.getElementById("post-form");
     const statusEl = document.getElementById("status");
+    const composer = document.getElementById("composer");
+    const wallPanel = document.getElementById("wall-panel");
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+    const resultCount = document.getElementById("result-count");
+    const connectionNote = document.getElementById("connection-note");
+    const tabs = [...document.querySelectorAll(".filter-tab")];
 
-    if (SUPABASE_URL.startsWith("PASTE")) {
-      wall.innerHTML =
-        '<p class="empty">Not connected yet: paste the project URL and key into index.html.</p>';
-      throw new Error("Supabase not configured");
+    const posts = new Map();
+    const collapsedPosts = new Set();
+    const pendingLikes = new Set();
+    const seenPosts = new Set();
+
+    let selectedKind = "all";
+    let allCollapsed = false;
+    let loading = true;
+    let loadError = "";
+    let db;
+
+    const kindLabels = {
+      story: "Story",
+      song: "Song / video",
+      image: "Image",
+      data: "Data website",
+      other: "Other"
+    };
+
+    // Expand and minimize the posting form.
+    composer.addEventListener("toggle", () => {
+      document.querySelector("main").classList.toggle(
+        "form-minimized",
+        !composer.open
+      );
+    });
+
+    document.getElementById("open-composer").addEventListener(
+      "click",
+      () => {
+        composer.open = true;
+        document.querySelector("main").classList.remove("form-minimized");
+        document.getElementById("author").focus();
+      }
+    );
+
+    // Filter posts by type.
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        selectedKind = tab.dataset.kind;
+        drawWall();
+      });
+    });
+
+    search.addEventListener("input", drawWall);
+    sort.addEventListener("change", drawWall);
+
+    document.getElementById("reset-filters").addEventListener(
+      "click",
+      () => {
+        selectedKind = "all";
+        search.value = "";
+        sort.value = "newest";
+        drawWall();
+      }
+    );
+
+    // Expand or minimize every post.
+    function setAllPostsCollapsed(value) {
+      allCollapsed = value;
+      collapsedPosts.clear();
+
+      for (const id of posts.keys()) {
+        if (value) collapsedPosts.add(id);
+      }
+
+      wall.querySelectorAll(".post-details").forEach(detail => {
+        detail.open = !value;
+      });
     }
 
-    const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+    document.getElementById("expand-posts").addEventListener(
+      "click",
+      () => setAllPostsCollapsed(false)
+    );
 
-    // All posts we know about, keyed by ID.
-    const posts = new Map();
+    document.getElementById("collapse-posts").addEventListener(
+      "click",
+      () => setAllPostsCollapsed(true)
+    );
 
-    // Only allow HTTPS links.
+    // Only permit HTTPS links.
     function safeLink(url) {
       try {
         const u = new URL(url);
@@ -527,20 +936,44 @@
       return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
     }
 
-    // Build one post card.
-    // Use textContent for anything entered by a user.
+    // Build a post card.
     function renderPost(post) {
       const card = document.createElement("article");
       card.className = "post";
 
+      if (!seenPosts.has(post.id)) {
+        card.classList.add("is-new");
+        seenPosts.add(post.id);
+
+        if (allCollapsed) {
+          collapsedPosts.add(post.id);
+        }
+      }
+
       const kind = document.createElement("span");
       kind.className = "kind";
-      kind.textContent = post.kind;
+      kind.textContent = kindLabels[post.kind] || post.kind;
       card.append(kind);
 
-      const title = document.createElement("h3");
+      const detail = document.createElement("details");
+      detail.className = "post-details";
+      detail.open = !collapsedPosts.has(post.id);
+
+      detail.addEventListener("toggle", () => {
+        if (detail.open) {
+          collapsedPosts.delete(post.id);
+        } else {
+          collapsedPosts.add(post.id);
+        }
+      });
+
+      const title = document.createElement("summary");
+      title.className = "post-summary";
       title.textContent = post.title;
-      card.append(title);
+      detail.append(title);
+
+      const content = document.createElement("div");
+      content.className = "post-content";
 
       const link = post.link ? safeLink(post.link) : null;
 
@@ -549,14 +982,14 @@
         img.src = link;
         img.alt = post.title;
         img.loading = "lazy";
-        card.append(img);
+        content.append(img);
       }
 
       if (post.body) {
         const body = document.createElement("p");
         body.className = "body";
         body.textContent = post.body;
-        card.append(body);
+        content.append(body);
       }
 
       if (link) {
@@ -565,8 +998,18 @@
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = "Open ↗";
-        card.append(a);
+        content.append(a);
       }
+
+      if (!post.body && !link) {
+        const note = document.createElement("p");
+        note.className = "body";
+        note.textContent = "No description or link added.";
+        content.append(note);
+      }
+
+      detail.append(content);
+      card.append(detail);
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
@@ -579,8 +1022,16 @@
       who.textContent = `${post.author} · ${when}`;
 
       const likeBtn = document.createElement("button");
+      likeBtn.type = "button";
       likeBtn.className = "like";
-      likeBtn.textContent = `♥ ${post.likes}`;
+      likeBtn.dataset.postId = String(post.id);
+      likeBtn.textContent = `♥ ${post.likes ?? 0}`;
+      likeBtn.setAttribute(
+        "aria-label",
+        `Like ${post.title}, ${post.likes ?? 0} likes`
+      );
+      likeBtn.disabled = pendingLikes.has(post.id);
+
       likeBtn.addEventListener("click", () => {
         likePost(post.id, likeBtn);
       });
@@ -591,78 +1042,186 @@
       return card;
     }
 
-    // Display newest posts first.
+    // Apply the current filters, search, and sorting.
     function drawWall() {
-      const sorted = [...posts.values()].sort(
-        (a, b) => new Date(b.created_at) - new Date(a.created_at)
-      );
+      const all = [...posts.values()];
 
-      wall.replaceChildren();
+      tabs.forEach(tab => {
+        tab.setAttribute(
+          "aria-pressed",
+          String(tab.dataset.kind === selectedKind)
+        );
 
-      if (sorted.length === 0) {
-        wall.innerHTML =
-          '<p class="empty">No posts yet. Be the first!</p>';
-        return;
-      }
+        const count = tab.dataset.kind === "all"
+          ? all.length
+          : all.filter(post => post.kind === tab.dataset.kind).length;
 
-      for (const post of sorted) {
-        wall.append(renderPost(post));
-      }
-    }
-
-    async function loadPosts() {
-      const { data, error } = await db
-        .from("posts")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(200);
-
-      if (error) {
-        wall.innerHTML = "";
-
-        const p = document.createElement("p");
-        p.className = "empty";
-        p.textContent = "Couldn't load posts: " + error.message;
-        wall.append(p);
-
-        return;
-      }
-
-      posts.clear();
-
-      for (const post of data) {
-        posts.set(post.id, post);
-      }
-
-      drawWall();
-    }
-
-    async function likePost(id, btn) {
-      btn.disabled = true;
-
-      const { data, error } = await db.rpc("like_post", {
-        post_id: id
+        tab.querySelector(".tab-count").textContent = count;
       });
 
-      btn.disabled = false;
+      const query = search.value.trim().toLocaleLowerCase();
 
-      if (error) {
-        alert("Couldn't like: " + error.message);
-        return;
+      const filtered = all.filter(post => {
+        const matchesKind =
+          selectedKind === "all" || post.kind === selectedKind;
+
+        const matchesSearch =
+          !query ||
+          [post.title, post.author, post.body].some(value => {
+            return String(value || "")
+              .toLocaleLowerCase()
+              .includes(query);
+          });
+
+        return matchesKind && matchesSearch;
+      });
+
+      filtered.sort((a, b) => {
+        const newest =
+          new Date(b.created_at) - new Date(a.created_at);
+
+        if (sort.value === "oldest") {
+          return -newest;
+        }
+
+        if (sort.value === "likes") {
+          return (b.likes || 0) - (a.likes || 0) || newest;
+        }
+
+        if (sort.value === "title") {
+          return a.title.localeCompare(b.title) || newest;
+        }
+
+        return newest;
+      });
+
+      // Keep focus on the same like button after a live redraw.
+      const active = document.activeElement;
+      const focusId = active?.dataset.postId;
+
+      wall.replaceChildren();
+      wall.setAttribute("aria-busy", String(loading));
+
+      resultCount.textContent = loading
+        ? "Loading posts…"
+        : loadError
+          ? "Posts unavailable"
+          : `Showing ${filtered.length} of ${all.length} posts`;
+
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+
+        empty.textContent = loading
+          ? "Loading…"
+          : loadError
+            ? "Couldn't load the wall. Please try again."
+            : all.length
+              ? "No matching posts. Try another type or search, or reset your filters."
+              : "No posts yet. Share your work to get things started!";
+
+        wall.append(empty);
+
+        if (loadError) {
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.textContent = "Try again";
+
+          retry.addEventListener("click", () => {
+            if (db) {
+              loadPosts();
+            } else {
+              connect();
+            }
+          });
+
+          empty.append(document.createElement("br"), retry);
+        }
+      } else {
+        const fragment = document.createDocumentFragment();
+
+        filtered.forEach(post => {
+          fragment.append(renderPost(post));
+        });
+
+        wall.append(fragment);
       }
 
-      const post = posts.get(id);
+      if (focusId) {
+        const button = [...wall.querySelectorAll(".like")].find(
+          button => button.dataset.postId === focusId
+        );
 
-      if (post) {
-        post.likes = data;
+        button?.focus({ preventScroll: true });
+      }
+    }
+
+    // Load posts from the shared database.
+    async function loadPosts() {
+      loading = true;
+      loadError = "";
+      connectionNote.hidden = true;
+      drawWall();
+
+      try {
+        const { data, error } = await db
+          .from("posts")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(200);
+
+        if (error) throw error;
+
+        posts.clear();
+
+        for (const post of data) {
+          posts.set(post.id, post);
+        }
+      } catch (error) {
+        loadError = error.message || "Connection failed";
+        connectionNote.textContent =
+          "Couldn't refresh posts: " + loadError;
+        connectionNote.hidden = false;
+      } finally {
+        loading = false;
         drawWall();
       }
     }
 
-    form.addEventListener("submit", async (event) => {
+    // Like a post.
+    async function likePost(id, button) {
+      if (!db || pendingLikes.has(id)) return;
+
+      pendingLikes.add(id);
+      button.disabled = true;
+
+      try {
+        const { data, error } = await db.rpc("like_post", {
+          post_id: id
+        });
+
+        if (error) throw error;
+
+        const post = posts.get(id);
+
+        if (post) {
+          post.likes = data;
+        }
+      } catch (error) {
+        alert("Couldn't like: " + error.message);
+      } finally {
+        pendingLikes.delete(id);
+        drawWall();
+      }
+    }
+
+    // Submit a new post.
+    form.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const button = form.querySelector("button");
+      if (!db) return;
+
+      const button = form.querySelector('[type="submit"]');
       button.disabled = true;
       statusEl.className = "";
       statusEl.textContent = "Posting…";
@@ -675,48 +1234,106 @@
         link: document.getElementById("link").value.trim() || null
       };
 
-      const { data, error } = await db
-        .from("posts")
-        .insert(newPost)
-        .select()
-        .single();
+      try {
+        if (!newPost.author || !newPost.title) {
+          throw new Error("Please enter a name and title.");
+        }
 
-      button.disabled = false;
+        if (newPost.link && !safeLink(newPost.link)) {
+          throw new Error("Links must start with https://.");
+        }
 
-      if (error) {
+        const { data, error } = await db
+          .from("posts")
+          .insert(newPost)
+          .select()
+          .single();
+
+        if (error) throw error;
+
+        posts.set(data.id, data);
+
+        // Reveal the new post, even if previous filters would hide it.
+        selectedKind = "all";
+        search.value = "";
+        sort.value = "newest";
+        allCollapsed = false;
+        collapsedPosts.delete(data.id);
+        wallPanel.open = true;
+        loadError = "";
+        connectionNote.hidden = true;
+
+        drawWall();
+
+        statusEl.textContent =
+          "Posted! Your work is now on the wall. 🎉";
+
+        ["title", "body", "link"].forEach(field => {
+          document.getElementById(field).value = "";
+        });
+      } catch (error) {
         statusEl.className = "error";
         statusEl.textContent = "Didn't work: " + error.message;
-        return;
+      } finally {
+        button.disabled = false;
       }
-
-      statusEl.textContent = "Posted! 🎉";
-      posts.set(data.id, data);
-      drawWall();
-
-      // Keep the name and clear the other text fields.
-      ["title", "body", "link"].forEach((field) => {
-        document.getElementById(field).value = "";
-      });
     });
 
-    // Update the wall when posts or likes change.
-    db.channel("wall")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "posts" },
-        (change) => {
-          if (change.eventType === "DELETE") {
-            posts.delete(change.old.id);
-          } else {
-            posts.set(change.new.id, change.new);
-          }
+    // Connect after attaching the interactive controls.
+    async function connect() {
+      const button = form.querySelector('[type="submit"]');
+      loading = true;
+      loadError = "";
+      drawWall();
 
-          drawWall();
-        }
-      )
-      .subscribe();
+      try {
+        const { createClient } = await import(
+          "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+        );
 
-    loadPosts();
+        db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        button.disabled = false;
+        button.textContent = "Post to the wall";
+        statusEl.textContent = "";
+
+        await loadPosts();
+
+        // Keep the wall updated when anyone posts or likes.
+        db.channel("wall")
+          .on(
+            "postgres_changes",
+            {
+              event: "*",
+              schema: "public",
+              table: "posts"
+            },
+            change => {
+              if (change.eventType === "DELETE") {
+                posts.delete(change.old.id);
+                collapsedPosts.delete(change.old.id);
+                seenPosts.delete(change.old.id);
+              } else {
+                posts.set(change.new.id, change.new);
+              }
+
+              drawWall();
+            }
+          )
+          .subscribe();
+      } catch (error) {
+        loading = false;
+        loadError = error.message || "Connection failed";
+        button.disabled = true;
+        button.textContent = "Connection unavailable";
+        statusEl.textContent =
+          "Use Try again on the wall to reconnect.";
+
+        drawWall();
+      }
+    }
+
+    connect();
   </script>
 </body>
 </html>
