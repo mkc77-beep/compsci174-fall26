@@ -5,18 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Matthew's Version of OLA's Class Showcase Wall</title>
 
-  <!-- =====================================================================
-       STYLE (CSS) — this controls how everything LOOKS.
-       Easiest place to start: change the colors and fonts in :root below.
-       ===================================================================== -->
   <style>
     :root {
-      --bg: #f6f3ee;          /* page background   */
-      --card: #ffffff;        /* post background   */
-      --ink: #1f1d1a;         /* main text color   */
-      --muted: #6f6a63;       /* secondary text    */
-      --accent: #c2410c;      /* buttons & links   */
-      --radius: 14px;         /* roundness of corners */
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #000000;
+      --muted: #4b5563;
+      --accent: #003087;
+      --accent-hover: #012169;
+      --border: #cbd5e1;
+      --radius: 14px;
       --font: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
@@ -33,9 +31,13 @@
     header {
       padding: 2rem 1rem 1rem;
       text-align: center;
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom: 6px solid #000000;
     }
+
     header h1 { margin: 0; font-size: 2.2rem; }
-    header p  { margin: .25rem 0 0; color: var(--muted); }
+    header p { margin: .25rem 0 0; color: #ffffff; }
 
     main {
       max-width: 1100px;
@@ -46,11 +48,12 @@
       gap: 1.5rem;
       align-items: start;
     }
+
     @media (max-width: 800px) {
       main { grid-template-columns: 1fr; }
     }
 
-    /* ---------- The "new post" form ---------- */
+    /* New post form */
     form {
       background: var(--card);
       padding: 1.25rem;
@@ -59,16 +62,26 @@
       position: sticky;
       top: 1rem;
     }
+
     form h2 { margin-top: 0; font-size: 1.2rem; }
-    label { display: block; font-size: .85rem; font-weight: 600; margin: .75rem 0 .25rem; }
+
+    label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      margin: .75rem 0 .25rem;
+    }
+
     input, select, textarea {
       width: 100%;
       padding: .55rem .65rem;
-      border: 1px solid #d6d0c7;
+      border: 1px solid var(--border);
+      color: var(--ink);
       border-radius: 8px;
       font: inherit;
-      background: #fff;
+      background: #ffffff;
     }
+
     textarea { min-height: 110px; resize: vertical; }
 
     button {
@@ -81,18 +94,39 @@
       color: white;
       font-weight: 600;
     }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .post a:hover { color: var(--accent-hover); }
     button:disabled { opacity: .5; cursor: wait; }
     form button { margin-top: 1rem; width: 100%; }
 
-    #status { font-size: .85rem; color: var(--muted); min-height: 1.2em; margin-top: .5rem; }
+    #status {
+      font-size: .85rem;
+      color: var(--muted);
+      min-height: 1.2em;
+      margin-top: .5rem;
+    }
+
     #status.error { color: #b91c1c; }
 
-    /* ---------- The wall of posts ---------- */
+    /* Wall of posts */
     #wall {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 1rem;
     }
+
     .post {
       background: var(--card);
       border-radius: var(--radius);
@@ -102,6 +136,7 @@
       flex-direction: column;
       gap: .4rem;
     }
+
     .post .kind {
       align-self: flex-start;
       font-size: .7rem;
@@ -110,13 +145,15 @@
       font-weight: 700;
       padding: .15rem .55rem;
       border-radius: 999px;
-      background: #f1ebe3;
-      color: var(--muted);
+      background: #e8effc;
+      color: var(--accent);
     }
+
     .post h3 { margin: 0; font-size: 1.1rem; }
     .post .body { margin: 0; white-space: pre-wrap; }
     .post img { width: 100%; border-radius: 8px; }
     .post a { color: var(--accent); word-break: break-all; }
+
     .post footer {
       margin-top: auto;
       display: flex;
@@ -126,22 +163,25 @@
       color: var(--muted);
       padding-top: .5rem;
     }
+
     .like {
       background: transparent;
       color: var(--accent);
       border: 1px solid currentColor;
       padding: .2rem .7rem;
     }
-    .empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
+
+    .like:hover:not(:disabled) { color: #ffffff; }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      grid-column: 1 / -1;
+    }
   </style>
 </head>
 <body>
-
-  <!-- =====================================================================
-       STRUCTURE (HTML) — this is WHAT is on the page.
-       ===================================================================== -->
   <header>
-    <!-- TRY: make this your own title -->
     <h1>Matthew's Version of OLA's Class Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
   </header>
@@ -154,8 +194,7 @@
       <input id="author" maxlength="30" required />
 
       <label for="kind">What is it?</label>
-      <!-- DATABASE: do not change the value="..." parts. The database only
-           accepts these five values. You CAN change the visible words. -->
+      <!-- DATABASE: Keep these option values unchanged. -->
       <select id="kind">
         <option value="story">Story</option>
         <option value="song">Song / video</option>
@@ -182,21 +221,10 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       BEHAVIOR (JavaScript) — this is what the page DOES.
-       ===================================================================== -->
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    // -----------------------------------------------------------------
-    // DATABASE: don't change anything marked DATABASE. The database
-    // expects these exact names: table "posts"; columns author, kind,
-    // title, body, link, likes, created_at; function "like_post".
-    //
-    // Your instructor gives you these two values. They point at the
-    // SHARED class database. (Yes, it's fine that this key is public —
-    // ask in class why!)
-    // ------------------------------------------------------------------
+    // DATABASE: Keep the connection and database names unchanged.
     const SUPABASE_URL = "https://bpairtdwmmvhvzicysyg.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Tqgj-0TD68-Q5d5bZHWPzw_PNMooDjR";
 
@@ -210,13 +238,9 @@
     }
 
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    // All posts we know about, keyed by id.
     const posts = new Map();
 
-    // ---------- Showing posts ----------
-
-    // Only allow real web links (blocks tricks like "javascript:" links).
+    // Only allow HTTPS links.
     function safeLink(url) {
       try {
         const u = new URL(url);
@@ -230,8 +254,7 @@
       return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
     }
 
-    // Build ONE post card. Notice we use textContent, never innerHTML,
-    // for anything a user typed. (Ask in class: why does that matter?)
+    // Build a post card using textContent for user-entered content.
     function renderPost(post) {
       const card = document.createElement("article");
       card.className = "post";
@@ -246,6 +269,7 @@
       card.append(title);
 
       const link = post.link ? safeLink(post.link) : null;
+
       if (link && post.kind === "image" && looksLikeImage(link)) {
         const img = document.createElement("img");
         img.src = link;
@@ -272,7 +296,11 @@
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
-      const when = new Date(post.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const when = new Date(post.created_at).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+
       who.textContent = `${post.author} · ${when}`;
 
       const likeBtn = document.createElement("button");
@@ -282,24 +310,27 @@
 
       footer.append(who, likeBtn);
       card.append(footer);
+
       return card;
     }
 
-    // Redraw the whole wall, newest first.
-    // TRY: sort by likes instead, or filter by kind.
+    // Display newest posts first.
     function drawWall() {
       const sorted = [...posts.values()].sort(
         (a, b) => new Date(b.created_at) - new Date(a.created_at)
       );
+
       wall.replaceChildren();
+
       if (sorted.length === 0) {
         wall.innerHTML = '<p class="empty">No posts yet. Be the first!</p>';
         return;
       }
-      for (const post of sorted) wall.append(renderPost(post));
-    }
 
-    // ---------- Talking to the database ----------
+      for (const post of sorted) {
+        wall.append(renderPost(post));
+      }
+    }
 
     async function loadPosts() {
       const { data, error } = await db
@@ -316,25 +347,41 @@
         wall.append(p);
         return;
       }
+
       posts.clear();
-      for (const post of data) posts.set(post.id, post);
+
+      for (const post of data) {
+        posts.set(post.id, post);
+      }
+
       drawWall();
     }
 
     async function likePost(id, btn) {
       btn.disabled = true;
-      // "rpc" calls a function that lives inside the database.
-      // We can't just change the likes number directly — the database
-      // doesn't allow updates. (Why might that be a good rule?)
-      const { data, error } = await db.rpc("like_post", { post_id: id });
+
+      const { data, error } = await db.rpc("like_post", {
+        post_id: id
+      });
+
       btn.disabled = false;
-      if (error) { alert("Couldn't like: " + error.message); return; }
+
+      if (error) {
+        alert("Couldn't like: " + error.message);
+        return;
+      }
+
       const post = posts.get(id);
-      if (post) { post.likes = data; drawWall(); }
+
+      if (post) {
+        post.likes = data;
+        drawWall();
+      }
     }
 
     form.addEventListener("submit", async (event) => {
-      event.preventDefault();   // stop the browser from reloading the page
+      event.preventDefault();
+
       const button = form.querySelector("button");
       button.disabled = true;
       statusEl.className = "";
@@ -342,13 +389,18 @@
 
       const newPost = {
         author: document.getElementById("author").value.trim(),
-        kind:   document.getElementById("kind").value,
-        title:  document.getElementById("title").value.trim(),
-        body:   document.getElementById("body").value.trim() || null,
-        link:   document.getElementById("link").value.trim() || null,
+        kind: document.getElementById("kind").value,
+        title: document.getElementById("title").value.trim(),
+        body: document.getElementById("body").value.trim() || null,
+        link: document.getElementById("link").value.trim() || null
       };
 
-      const { data, error } = await db.from("posts").insert(newPost).select().single();
+      const { data, error } = await db
+        .from("posts")
+        .insert(newPost)
+        .select()
+        .single();
+
       button.disabled = false;
 
       if (error) {
@@ -356,22 +408,32 @@
         statusEl.textContent = "Didn't work: " + error.message;
         return;
       }
+
       statusEl.textContent = "Posted! 🎉";
       posts.set(data.id, data);
       drawWall();
-      // Keep the name, clear the rest.
-      ["title", "body", "link"].forEach((f) => (document.getElementById(f).value = ""));
+
+      // Keep the name and clear the other text fields.
+      ["title", "body", "link"].forEach((f) => {
+        document.getElementById(f).value = "";
+      });
     });
 
-    // ---------- Live updates ----------
-    // When ANYONE in class posts or likes, the database tells every open
-    // page, so the wall updates without refreshing.
+    // Update the wall when posts or likes change.
     db.channel("wall")
-      .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (change) => {
-        if (change.eventType === "DELETE") posts.delete(change.old.id);
-        else posts.set(change.new.id, change.new);
-        drawWall();
-      })
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "posts" },
+        (change) => {
+          if (change.eventType === "DELETE") {
+            posts.delete(change.old.id);
+          } else {
+            posts.set(change.new.id, change.new);
+          }
+
+          drawWall();
+        }
+      )
       .subscribe();
 
     loadPosts();
