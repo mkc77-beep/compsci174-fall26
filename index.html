@@ -45,6 +45,34 @@
       background-size: 22px 22px;
     }
 
+    /* Small course acknowledgment */
+    .course-acknowledgment {
+      margin: 0;
+      padding: 7px max(16px, calc((100vw - 1068px) / 2));
+      background: var(--bg);
+      color: var(--muted);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .course-acknowledgment a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .course-acknowledgment a:hover {
+      color: var(--accent);
+    }
+
+    .course-acknowledgment a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     /* Duke header */
     header {
       background: #003087;
@@ -857,6 +885,13 @@
 </head>
 
 <body>
+  <p class="course-acknowledgment">
+    This web page created in partial fulfillment of the Constellation course Compsci 174CN:
+    <a href="https://courses.cs.duke.edu/current/compsci174cn/">
+      https://courses.cs.duke.edu/current/compsci174cn/
+    </a>
+  </p>
+
   <header>
     <div class="brand-bar">
       <a href="https://www.duke.edu/" aria-label="Visit Duke University">
@@ -988,33 +1023,57 @@
           role="group"
           aria-label="Filter posts by type"
         >
-          <button type="button" class="filter-tab"
-            data-kind="all" aria-pressed="true">
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="all"
+            aria-pressed="true"
+          >
             All <span class="tab-count">0</span>
           </button>
 
-          <button type="button" class="filter-tab"
-            data-kind="story" aria-pressed="false">
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="story"
+            aria-pressed="false"
+          >
             Stories <span class="tab-count">0</span>
           </button>
 
-          <button type="button" class="filter-tab"
-            data-kind="song" aria-pressed="false">
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="song"
+            aria-pressed="false"
+          >
             Songs / videos <span class="tab-count">0</span>
           </button>
 
-          <button type="button" class="filter-tab"
-            data-kind="image" aria-pressed="false">
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="image"
+            aria-pressed="false"
+          >
             Images <span class="tab-count">0</span>
           </button>
 
-          <button type="button" class="filter-tab"
-            data-kind="data" aria-pressed="false">
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="data"
+            aria-pressed="false"
+          >
             Data websites <span class="tab-count">0</span>
           </button>
 
-          <button type="button" class="filter-tab"
-            data-kind="other" aria-pressed="false">
+          <button
+            type="button"
+            class="filter-tab"
+            data-kind="other"
+            aria-pressed="false"
+          >
             Other <span class="tab-count">0</span>
           </button>
         </div>
